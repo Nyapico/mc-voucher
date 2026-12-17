@@ -1,0 +1,25 @@
+# DomVoucher（引換券）
+
+# 交換ログ（domvoucher_log.server）に書く台の名前
+server-name: "unknown"
+
+# 他の台の変更を確認する間隔（秒）。DB の revision を見て、変わっていたら全件読み直す
+sync-interval-seconds: 5
+
+# 読み直しのたびにログを出す
+debug: false
+
+# --- 保存先 -----------------------------------------------------------------
+# 全台で同じ DB を向けること。テーブルは domvoucher_ticket / domvoucher_reward / domvoucher_log
+# （起動時に CREATE TABLE IF NOT EXISTS で作る）
+database:
+  host: localhost
+  port: 3306
+  database: minecraft
+  username: ""
+  password: ""
+  useSSL: false
+  allowPublicKeyRetrieval: true
+  # ⚠ utf8mb4 と書くと接続できない。UTF-8 のままにすること
+  characterEncoding: "UTF-8"
+  serverTimezone: "Asia/Tokyo"

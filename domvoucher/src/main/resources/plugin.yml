@@ -1,0 +1,16 @@
+name: DomVoucher
+version: 1.0.0
+main: net.domcraft.domvoucher.DomVoucherPlugin
+api-version: '1.21'
+description: 引換券。運営が登録した報酬の中から1つを選んで交換する
+# MySqlPlayerBridge は参加同期ロックの判定にだけ使う。入っていなくても動く
+softdepend: [MySqlPlayerBridge]
+commands:
+  voucher:
+    description: 引換券の管理（一覧・編集・配布・再読み込み）
+    usage: /voucher [give <ID> <player> [枚数]|reload]
+    permission: domvoucher.admin
+permissions:
+  domvoucher.admin:
+    description: /voucher（券の作成・編集・配布・reload）
+    default: op
